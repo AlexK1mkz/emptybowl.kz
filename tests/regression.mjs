@@ -81,7 +81,8 @@ const T = {
   },
   'Карусель: едет на экране и останавливается вне его': async () => {
     const s = await open(D), p = s.page, x = () => p.evaluate(() => document.querySelector('.eb-marq-wrap').scrollLeft);
-    await p.mouse.move(5, 5); await p.locator('.eb-marq-wrap').scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await p.mouse.move(5, 5); const a = await x(); await p.waitForTimeout(500); assert.ok(await x() > a, 'карусель стоит');
+    await p.mouse.move(5, 5); await p.locator('.eb-marq-wrap').scrollIntoViewIfNeeded(); const a = await x();
+    await p.waitForFunction(v => document.querySelector('.eb-marq-wrap').scrollLeft > v + 20, a, { timeout: 5000 }).catch(() => assert.fail('карусель стоит'));   // на медленной машине старт занимает до пары секунд
     await p.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' })); await p.waitForTimeout(400); const b = await x(); await p.waitForTimeout(400); assert.equal(await x(), b);
   },
   'Меню на телефоне и якоря': async () => {
