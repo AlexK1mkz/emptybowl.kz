@@ -1,0 +1,12 @@
+{
+  "name": "emptybowl.kz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/regression.mjs",
+    "serve": "node tests/server.mjs 8790"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
